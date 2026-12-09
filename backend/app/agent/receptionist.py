@@ -259,9 +259,7 @@ class ClinicReceptionist(Agent):
                 name=name,
                 phone=phone,
                 slot_id=slot_id,
-                local_time=(
-                    selected_slot["local_time"] if selected_slot else None
-                ),
+                local_time=selected_slot["local_time"],
             )
         except BookingStateLockedError:
             return self._json_with_state(

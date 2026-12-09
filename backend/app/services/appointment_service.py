@@ -6,7 +6,7 @@ from datetime import date, datetime, time, timedelta, timezone
 from pymongo import DESCENDING
 
 from app.config import settings
-from app.database import appointments, doctors
+from app.database import appointments
 
 CLINIC_TZ = settings.clinic_timezone
 
@@ -101,11 +101,3 @@ async def list_appointments(
         "total": total,
         "total_pages": math.ceil(total / page_size) if total else 1,
     }
-
-
-async def list_doctors() -> list[dict]:
-    cursor = doctors.find(
-        {"active": True},
-        {"_id": 0, "name": 1, "specialty": 1},
-    ).sort("name", 1)
-    return [document async for document in cursor]

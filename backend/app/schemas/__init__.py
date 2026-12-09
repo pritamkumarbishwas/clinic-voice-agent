@@ -17,13 +17,6 @@ from app.schemas.calls import (
     TranscriptEntry,
     TranscriptResponse,
 )
-from app.schemas.common import (
-    ErrorDetail,
-    ErrorResponse,
-    MessageResponse,
-    Page,
-    PageMeta,
-)
 from app.schemas.doctors import DoctorListResponse, DoctorPublic
 from app.schemas.health import LivenessResponse, ReadinessResponse
 from app.schemas.voice import VoiceSessionRequest, VoiceSessionResponse
@@ -41,12 +34,7 @@ __all__ = [
     "CallListResponse",
     "DoctorListResponse",
     "DoctorPublic",
-    "ErrorDetail",
-    "ErrorResponse",
     "LivenessResponse",
-    "MessageResponse",
-    "Page",
-    "PageMeta",
     "ReadinessResponse",
     "SlotResponse",
     "TranscriptEntry",

@@ -1,4 +1,4 @@
-export { clinicApi, API_URL } from "./base-api";
+export { clinicApi } from "./base-api";
 export * from "./analytics";
 export * from "./appointments";
 export * from "./auth";

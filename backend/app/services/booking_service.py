@@ -280,14 +280,12 @@ def _action_error(code: str, message: str) -> dict:
 async def _find_patient_appointment(
     reference: str,
     phone: str,
-    *,
-    session=None,
 ) -> dict | None:
     lookup = _appointment_lookup_filter(reference)
     if lookup is None:
         return None
     query = {"phone": {"$in": _phone_lookup_values(phone)}, **lookup}
-    return await appointments.find_one(query, session=session)
+    return await appointments.find_one(query)
 
 
 def format_doctor_roster(doctor_docs: list[dict]) -> str:
@@ -324,10 +322,6 @@ async def get_doctor_directory() -> list[dict]:
         .sort("name", 1)
         .to_list(length=100)
     )
-
-
-async def get_doctor_roster() -> str:
-    return format_doctor_roster(await get_doctor_directory())
 
 
 async def _find_doctor(doctor_name: str) -> dict | None:

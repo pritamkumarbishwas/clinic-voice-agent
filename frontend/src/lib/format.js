@@ -88,12 +88,3 @@ export function truncate(value, length = 42) {
   if (!value) return "";
   return value.length > length ? `${value.slice(0, length)}...` : value;
 }
-
-export function getInitials(value) {
-  return String(value || "AI")
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join("");
-}

@@ -4,8 +4,6 @@ New code should import from ``app.db.mongo`` or ``app.db.indexes``.
 """
 
 from app.db.mongo import (
-    DATABASE_NAME,
-    MONGODB_URI,
     appointments,
     benchmark_runs,
     call_turns,
@@ -14,7 +12,6 @@ from app.db.mongo import (
     clinic,
     clinic_knowledge,
     close_database,
-    db,
     doctors,
     initialize_database,
     slots,
@@ -22,8 +19,6 @@ from app.db.mongo import (
 )
 
 __all__ = [
-    "DATABASE_NAME",
-    "MONGODB_URI",
     "appointments",
     "benchmark_runs",
     "call_turns",
@@ -32,7 +27,6 @@ __all__ = [
     "clinic",
     "clinic_knowledge",
     "close_database",
-    "db",
     "doctors",
     "initialize_database",
     "slots",

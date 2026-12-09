@@ -18,7 +18,7 @@ function CardHeader({ className, ...props }) {
     <div
       data-slot="card-header"
       className={cn(
-        "grid auto-rows-min items-start gap-1.5 px-5 pt-5 has-data-[slot=card-action]:grid-cols-[1fr_auto]",
+        "grid auto-rows-min items-start gap-1.5 px-5 pt-5",
         className
       )}
       {...props}
@@ -46,16 +46,6 @@ function CardDescription({ className, ...props }) {
   );
 }
 
-function CardAction({ className, ...props }) {
-  return (
-    <div
-      data-slot="card-action"
-      className={cn("col-start-2 row-span-2 row-start-1 self-start", className)}
-      {...props}
-    />
-  );
-}
-
 function CardContent({ className, ...props }) {
   return (
     <div
@@ -66,22 +56,10 @@ function CardContent({ className, ...props }) {
   );
 }
 
-function CardFooter({ className, ...props }) {
-  return (
-    <div
-      data-slot="card-footer"
-      className={cn("flex items-center px-5 pb-5", className)}
-      {...props}
-    />
-  );
-}
-
 export {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 };

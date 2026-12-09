@@ -8,7 +8,7 @@ export const DAY_LABELS = [
   "Sun",
 ];
 
-export const DEFAULT_WORKING_DAYS = [0, 1, 2, 3, 4, 5];
+const DEFAULT_WORKING_DAYS = [0, 1, 2, 3, 4, 5];
 
 export function emptyDoctor() {
   return {

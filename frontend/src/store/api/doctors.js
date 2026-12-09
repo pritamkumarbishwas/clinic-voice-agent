@@ -49,7 +49,6 @@ export const {
   useCreateDoctorMutation,
   useDeactivateDoctorMutation,
   useGenerateDoctorSlotsMutation,
-  useGetDoctorFutureAppointmentsQuery,
   useLazyGetDoctorFutureAppointmentsQuery,
   useUpdateDoctorMutation,
 } = doctorsApi;

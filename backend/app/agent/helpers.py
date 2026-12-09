@@ -1,10 +1,10 @@
-import asyncio
 import json
 from datetime import datetime, timezone
 from uuid import uuid4
 
 from livekit import agents
 
+from app.agent.constants import CONTROL_TOPIC
 from app.config import sanitize_run_id
 
 
@@ -27,7 +27,7 @@ def _is_tts_error(error) -> bool:
 
 
 def _is_interrupt_request(packet) -> bool:
-    if getattr(packet, "topic", None) != "control":
+    if getattr(packet, "topic", None) != CONTROL_TOPIC:
         return False
 
     try:
@@ -44,7 +44,7 @@ def _is_timeout_error(error) -> bool:
 
     while current is not None and id(current) not in seen:
         seen.add(id(current))
-        if isinstance(current, (TimeoutError, asyncio.TimeoutError)):
+        if isinstance(current, TimeoutError):
             return True
         if "timeout" in type(current).__name__.lower():
             return True

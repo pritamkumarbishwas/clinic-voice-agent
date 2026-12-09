@@ -349,8 +349,6 @@ async def update_doctor(doctor_id: str, payload: DoctorProfile) -> dict:
         "updated_at": datetime.now(timezone.utc),
         **bio_fields,
     }
-    if not payload.bio:
-        updates["bio_embedding"] = None
     await doctors.update_one({"_id": object_id}, {"$set": updates})
 
     if payload.active:

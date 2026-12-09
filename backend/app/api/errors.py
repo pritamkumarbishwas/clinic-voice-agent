@@ -33,6 +33,12 @@ _SERVICE_ERRORS: dict[str, tuple[int, str, str]] = {
         "DOCTOR_UNAVAILABLE",
         "That doctor is not available.",
     ),
+    "DOCTOR_MISMATCH": (
+        409,
+        "DOCTOR_MISMATCH",
+        "Reschedule to another doctor is not supported. "
+        "Cancel and book a new appointment.",
+    ),
     "CLINIC_CLOSED": (
         409,
         "CLINIC_CLOSED",
