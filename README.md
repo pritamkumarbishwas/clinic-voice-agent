@@ -12,6 +12,48 @@ The project has two surfaces:
 - **Protected admin dashboard** under `/admin/*` - JWT cookie login, call log,
   appointments, clinic profile editor, and latency dashboards.
 
+## Features
+
+### Real-time voice receptionist
+
+- Hindi/Hinglish voice conversations in the browser, powered by LiveKit.
+- Sarvam speech-to-text, language model, and text-to-speech integration.
+- Natural barge-in and an explicit voice-interrupt control.
+- Clinic-aware answers based on the current clinic profile and active doctors.
+- Safe fallback responses for provider timeouts and failures; the assistant
+  does not claim an appointment succeeded unless the booking is confirmed.
+
+### Appointment and clinic operations
+
+- Check doctor availability and book appointments from a voice call or the
+  public booking API.
+- Look up, cancel, or reschedule a future confirmed appointment after verifying
+  its booking reference and registered phone number.
+- Manage doctors, working hours, and appointment slots in the admin dashboard.
+- Edit clinic details and manage optional clinic FAQ and document knowledge.
+- Upload supported knowledge documents for optional retrieval-augmented
+  generation (RAG).
+
+### Call insights and reliability
+
+- Persist call records and paginated transcripts in MongoDB.
+- Generate post-call summaries, sentiment, intent, follow-up, and compliance
+  flags, with a deterministic fallback analyzer.
+- Track speech and provider errors alongside per-stage voice latency.
+- Run labeled benchmark sessions and review latency reports, including
+  p50/p95/p99 statistics.
+- Protect admin routes with JWT-backed, HTTP-only authentication cookies.
+
+### Technology
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | React, Vite, Redux Toolkit, LiveKit Client |
+| Backend | Python, FastAPI, LiveKit Agents |
+| Voice AI | Sarvam STT, LLM, and TTS |
+| Data and retrieval | MongoDB Atlas, optional OpenAI embeddings |
+| Quality and delivery | Pytest, Ruff, frontend tests, Docker, GitHub Actions |
+
 ## Architecture
 
 ```
@@ -205,6 +247,8 @@ Do not commit `.env` files. The root `.gitignore` ignores them and keeps
   (`endpoint_latency_ms`, `stt_latency_ms`, `llm_latency_ms`,
   `tts_latency_ms`, `end_to_audio_ms`, `playback_latency_ms`)
 - `benchmark_runs`: one document per benchmark run with call counts and status
+- `clinic_knowledge`: clinic FAQ and uploaded knowledge documents for optional
+  retrieval-augmented generation
 - `slots` / `appointments` / `doctors`: clinic booking state. Appointments store
   a patient-facing `CLN-XXXXXX` reference; the internal `_id` stays private.
   REST-created appointments also store `api_idempotency_key`,
@@ -259,7 +303,9 @@ Admin (JWT cookie):
 - `/admin/live` - admin call page with benchmark run label
 - `/admin/appointments` - patient bookings
 - `/admin/calls` - call log and transcripts
+- `/admin/doctors` - doctor profiles, schedules, and slot generation
 - `/admin/clinic` - clinic profile editor
+- `/admin/knowledge` - clinic FAQ and document knowledge management
 - `/admin/latency` - benchmark latency dashboard
 
 ## Benchmark and scenario suite
